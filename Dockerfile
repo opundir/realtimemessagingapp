@@ -1,14 +1,16 @@
-# Use Java 17 base image
-FROM eclipse-temurin:17-jdk
-
-# Set working directory
+FROM maven:3.9.9-eclipse-temurin-17 AS build
 WORKDIR /app
 
-# Copy jar file
-COPY target/*.jar app.jar
+COPY pom.xml .
+COPY src ./src
 
-# Expose port (Render uses 10000)
+RUN mvn clean package -DskipTests
+
+FROM eclipse-temurin:17-jdk
+WORKDIR /app
+
+COPY --from=build /app/target/*.jar app.jar
+
 EXPOSE 10000
 
-# Run the application
-CMD ["java", "-jar", "app.jar"]
+CMD ["sh", "-c", "java -jar app.jar --server.port=${PORT:-10000}"]
