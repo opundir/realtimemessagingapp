@@ -20,7 +20,7 @@ spring:
       mode: never
 
 server:
-  port: ${PORT:8080}
+  port: 10000
 
 app:
   jwt:
