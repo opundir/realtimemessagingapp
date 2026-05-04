@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: realtime-messaging-app
+  datasource:
+    url: jdbc:mysql://localhost:3306/realtime_chat?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: OPundir24@
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: "my-super-secret-key-my-super-secret-key-123456"
+    expiration-ms: 86400000
